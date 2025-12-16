@@ -1,0 +1,301 @@
+.chat-container {
+  display: flex;
+  height: 100vh;
+  background-color: #fff;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 350px;
+  background-color: #fff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #0084ff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.user-info h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.user-email {
+  font-size: 12px;
+  color: #666;
+}
+
+.logout-button {
+  padding: 8px 16px;
+  background-color: #f0f2f5;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.logout-button:hover {
+  background-color: #e4e6e9;
+}
+
+/* Área principal do chat */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #fff;
+}
+
+.conversation-info h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.participants-count {
+  font-size: 14px;
+  color: #666;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background-color: #f0f2f5;
+}
+
+.empty-chat {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-chat-content {
+  text-align: center;
+  color: #666;
+}
+
+.empty-chat h2 {
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.empty-conversations {
+  margin-top: 20px;
+  font-style: italic;
+  color: #888;
+}
+
+/* Botões de início rápido */
+.quick-start-buttons {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quick-button {
+  padding: 12px 20px;
+  background-color: #f0f2f5;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-button:hover {
+  background-color: #e4e6e9;
+  transform: translateY(-2px);
+}
+
+.quick-button.primary {
+  background-color: #0084ff;
+  color: white;
+  margin-top: 20px;
+}
+
+.quick-button.primary:hover {
+  background-color: #0073e6;
+}
+
+/* Melhorias no botão da sidebar */
+.new-conversation-button-container {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
+}
+
+.new-conversation-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #0084ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.new-conversation-button:hover {
+  background-color: #0073e6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3);
+}
+
+.new-conversation-button:before {
+  content: "+";
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Modal melhorado */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.close-modal-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #f0f2f5;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.close-modal-btn:hover {
+  background-color: #e4e6e9;
+}
+
+/* Melhorias na tela vazia */
+.empty-chat-content {
+  text-align: center;
+  color: #666;
+  max-width: 600px;
+  padding: 40px;
+}
+
+.empty-chat-content h2 {
+  color: #333;
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.empty-chat-content > p {
+  font-size: 16px;
+  margin-bottom: 24px;
+  color: #666;
+}
+
+.empty-conversations {
+  margin-top: 20px;
+  font-style: italic;
+  color: #888;
+  font-size: 15px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .chat-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+  }
+  
+  .quick-start-buttons {
+    max-width: 100%;
+  }
+  
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+}
